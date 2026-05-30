@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes API with Categories</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Notes API with Categories</h1>
+          <p>Manage notes and categories directly from this frontend.</p>
+        </div>
+        <div id="statusMessage" class="status-message"></div>
+      </header>
+
+      <main class="layout-grid">
+        <section class="panel categories-panel">
+          <div class="panel-header">
+            <h2>Categories</h2>
+            <button id="refreshCategories" type="button">Refresh</button>
+          </div>
+          <div class="panel-content" id="categoryList"></div>
+
+          <form id="categoryForm" class="card form-card">
+            <h3>Add Category</h3>
+            <label>
+              Name
+              <input
+                type="text"
+                name="name"
+                required
+                placeholder="Work, Personal, etc."
+              />
+            </label>
+            <label>
+              Description
+              <textarea
+                name="description"
+                rows="2"
+                placeholder="What is this category for?"
+              ></textarea>
+            </label>
+            <button type="submit">Create Category</button>
+          </form>
+        </section>
+
+        <section class="panel notes-panel">
+          <div class="panel-header">
+            <h2>Notes</h2>
+            <div class="filter-row">
+              <label>
+                Filter
+                <select id="categoryFilter">
+                  <option value="">All categories</option>
+                </select>
+              </label>
+              <button id="refreshNotes" type="button">Refresh</button>
+            </div>
+          </div>
+          <div class="panel-content" id="noteList"></div>
+
+          <form id="noteForm" class="card form-card">
+            <h3>Add Note</h3>
+            <label>
+              Title
+              <input
+                type="text"
+                name="title"
+                required
+                placeholder="Note title"
+              />
+            </label>
+            <label>
+              Content
+              <textarea
+                name="content"
+                rows="3"
+                required
+                placeholder="Note details..."
+              ></textarea>
+            </label>
+            <label>
+              Category
+              <select name="categoryId">
+                <option value="">Uncategorized</option>
+              </select>
+            </label>
+            <button type="submit">Create Note</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
